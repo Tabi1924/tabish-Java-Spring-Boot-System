@@ -1,0 +1,3 @@
+
+package com.paytabs.poc.controller; import org.springframework.web.bind.annotation.*; import com.paytabs.poc.service.ProcessingService; import com.paytabs.poc.model.TransactionRecord; import java.math.BigDecimal; import java.util.Map;
+@RestController @RequestMapping("/api/system2") public class System2Controller { private final ProcessingService processingService; public System2Controller(ProcessingService processingService){ this.processingService = processingService; } @PostMapping("/process") public TransactionRecord process(@RequestBody Map<String,String> body){ return processingService.processInSystem2(body.get("cardNumber"), body.get("pin"), body.get("type"), new BigDecimal(body.get("amount"))); } }
